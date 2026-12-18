@@ -14,11 +14,12 @@ I fix them and send the fixes upstream.
 
 ## Merged upstream fixes
 
-**61 code and docs pull requests merged into 32 other people's projects** (plus 22 list entries, counted separately). These are the ones that need real hardware:
+**75 code and docs pull requests merged into 33 other people's projects**, plus a patch shipped in Debian (23 list entries are counted separately). These are the ones that need real hardware:
 
 | Project | Fix | Found on |
 | --- | --- | --- |
 | **OpenSSL** | [#30437](https://github.com/openssl/openssl/pull/30437) integer truncation in the PowerPC AES-GCM path · [#30452](https://github.com/openssl/openssl/pull/30452) wrong error return in the same decrypt path. Both landed on master and the 3.3, 3.4, 3.5, 3.6 and 4.0 branches | POWER8 S824 (ppc64le) |
+| **Debian** | [#1156469](https://bugs.debian.org/1156469) ROCm runtime crashed at startup on ppc64el before finding any GPU. Patch shipped in rocr-runtime 6.4.3+dfsg-6 | Raptor Talos II (POWER9) + Radeon AI PRO R9700 |
 | **HACL\*** (formally verified crypto) | [#1068](https://github.com/hacl-star/hacl-star/pull/1068) AltiVec `bool` keyword conflict on PowerPC | POWER8 S824 |
 | **ImageMagick** | [#8825](https://github.com/ImageMagick/ImageMagick/pull/8825) SVG colors wrong on big-endian (Cairo ARGB32 byte order) | POWER8, big-endian ppc64 |
 | **OpenEXR** (ASWF) | [#2509](https://github.com/AcademySoftwareFoundation/openexr/pull/2509) deep sample counts · [#2510](https://github.com/AcademySoftwareFoundation/openexr/pull/2510) float-vector byte swap. Both were crashes on big-endian | POWER8, big-endian ppc64 |
@@ -32,8 +33,8 @@ I fix them and send the fixes upstream.
 | **colibri** | [#97](https://github.com/JustVugg/colibri/pull/97) ppc64le build · [#98](https://github.com/JustVugg/colibri/pull/98) VSX integer-dot kernels (12.8× int8 over scalar) | POWER8 |
 | **KDAB hotspot** | [#768](https://github.com/KDAB/hotspot/pull/768) ppc64el test failures | ppc64el |
 | **Wargus** | [#519](https://github.com/Wargus/wargus/pull/519) StormLib big-endian build fixes | big-endian |
-| **AMD / Xilinx** | [XRT #9907](https://github.com/Xilinx/XRT/pull/9907) unsupported telemetry ioctl handled · [xdna-driver #1448](https://github.com/amd/xdna-driver/pull/1448) bring-up troubleshooting docs | XDNA1 NPU (Hawk Point) |
-| **nvdriver** | [#144](https://github.com/QuixiAI/nvdriver/pull/144) · [#450](https://github.com/QuixiAI/nvdriver/pull/450) · [#454](https://github.com/QuixiAI/nvdriver/pull/454) | Tesla V100 |
+| **AMD / Xilinx** | [XRT #9907](https://github.com/Xilinx/XRT/pull/9907) unsupported telemetry ioctl handled · [xdna-driver #1448](https://github.com/amd/xdna-driver/pull/1448) bring-up troubleshooting docs · [mlir-aie #4133](https://github.com/Xilinx/mlir-aie/pull/4133) kernel-timeout troubleshooting docs | XDNA1 NPU (Hawk Point) |
+| **nvdriver** (open-source Rust NVIDIA driver) | [**16 merged**](https://github.com/nvdriver/nvdriver/pulls?q=is%3Apr+is%3Amerged+author%3AScottcjn). V100 / Volta: [#635](https://github.com/nvdriver/nvdriver/pull/635) copy-engine map with no NVLink peer · [#480](https://github.com/nvdriver/nvdriver/pull/480) timer constructor · [#451](https://github.com/nvdriver/nvdriver/pull/451) HBM2 logging · [#447](https://github.com/nvdriver/nvdriver/pull/447) voltage-cap logging · [#450](https://github.com/nvdriver/nvdriver/pull/450) CMP 100-210 ID. Maxwell: [#617](https://github.com/nvdriver/nvdriver/pull/617) VRAM size · [#1184](https://github.com/nvdriver/nvdriver/pull/1184) TLB flush · [#1185](https://github.com/nvdriver/nvdriver/pull/1185) [#1613](https://github.com/nvdriver/nvdriver/pull/1613) 40-bit address spaces. Driver-wide: [#144](https://github.com/nvdriver/nvdriver/pull/144) memory backing references · [#1154](https://github.com/nvdriver/nvdriver/pull/1154) PMU timeout recovery · [#1155](https://github.com/nvdriver/nvdriver/pull/1155) missing-firmware message · [#448](https://github.com/nvdriver/nvdriver/pull/448) NVLink status per chip · [#479](https://github.com/nvdriver/nvdriver/pull/479) ECC status. Tooling: [#454](https://github.com/nvdriver/nvdriver/pull/454) · [#478](https://github.com/nvdriver/nvdriver/pull/478) | #635 on my Tesla V100-SXM2; #617 and #1185 confirmed by another contributor on a Tesla M10 |
 | Also merged | [libdragon #849](https://github.com/DragonMinded/libdragon/pull/849) (N64 SDK) · [Fyne #6267](https://github.com/fyne-io/fyne/pull/6267) · [Shipwright #6408](https://github.com/HarbourMasters/Shipwright/pull/6408) · [trx-python #114](https://github.com/tee-ar-ex/trx-python/pull/114) | |
 
 Most of these are small: a few lines that are correct and only show up on the right machine.
