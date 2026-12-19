@@ -43,6 +43,7 @@ Most of these are small: a few lines that are correct and only show up on the ri
 ## Research
 
 - **CVPR 2026 Workshop paper** (GRAIL-V): *Emotional Vocabulary as Semantic Grounding*, published in IEEE Xplore.
+- **Anthropic's Rattle on POWER and ARM:** [rattle-power](https://github.com/Scottcjn/rattle-power), an independent port of the verified systems language to [ppc64le](https://github.com/Scottcjn/rattle-power/blob/main/docs/POWER.md) and [ARM64](https://github.com/Scottcjn/rattle-power/blob/main/docs/ARM.md) Linux. Programs run natively on a POWER9 and an Apple M2. The low-level command compilers are proved; whole programs are tested, not proved.
 - **POWER8 LLM inference:** [llama-cpp-power8](https://github.com/Scottcjn/llama-cpp-power8) and [ram-coffers](https://github.com/Scottcjn/ram-coffers). About 8.8× faster prompt processing than a plain llama.cpp build on the same POWER8 (TinyLlama 1.1B), using VSX, cache prefetch and NUMA-aware weight placement.
 - **A transformer on a real Nintendo 64:** [legend-of-elya-n64](https://github.com/Scottcjn/legend-of-elya-n64). About 1.2 tokens/s on the CPU, 2.2 with the RSP vector unit.
 - **First-gen AMD NPU on Linux:** [open-xdna](https://github.com/Scottcjn/open-xdna), with an open bring-up and a verified matmul on XDNA1.
